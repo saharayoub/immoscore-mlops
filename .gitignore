@@ -4,5 +4,6 @@ __pycache__/
 .ipynb_checkpoints
 
 data/**/*.csv
+data/**/*.txt
 models/
 reports/

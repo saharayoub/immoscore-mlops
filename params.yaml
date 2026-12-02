@@ -1,5 +1,5 @@
 process:
-  corr_threshold: 0.5   # garde les variables liées à SalePrice (V1 = 0.5, V2 = 0.6)
+  corr_threshold: 0.6  # garde les variables liées à SalePrice (V1 = 0.5, V2 = 0.6)
 
 split:
   test_size: 0.2

@@ -1,0 +1,83 @@
+schema: '2.0'
+stages:
+  process:
+    cmd: python src/data_process.py
+    deps:
+    - path: data/raw/data.csv
+      hash: md5
+      md5: 80ccab65fb115cbad143dbbd2bcd5577
+      size: 460676
+    - path: src/data_process.py
+      hash: md5
+      md5: 42424f15d4df43066406341b516e1715
+      size: 1636
+    params:
+      params.yaml:
+        process.corr_threshold: 0.6
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 875d17d5107ac58c7f92caf9c2fb6e46.dir
+      size: 43461
+      nfiles: 1
+  split:
+    cmd: python src/split.py
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 875d17d5107ac58c7f92caf9c2fb6e46.dir
+      size: 43461
+      nfiles: 1
+    - path: src/split.py
+      hash: md5
+      md5: ce2c805b28a981fbab14d3cd0f26718d
+      size: 1483
+    params:
+      params.yaml:
+        split.n_bins: 5
+        split.seed: 42
+        split.test_size: 0.2
+    outs:
+    - path: data/split
+      hash: md5
+      md5: 41c0e1c974630e046b07d26b40a21fbc.dir
+      size: 44999
+      nfiles: 4
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/split
+      hash: md5
+      md5: 41c0e1c974630e046b07d26b40a21fbc.dir
+      size: 44999
+      nfiles: 4
+    - path: src/train.py
+      hash: md5
+      md5: 373b9cce9622a0c829338262e25a4490
+      size: 885
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 911b4b8791a90ad1d1e09b7cc40bdb9f
+      size: 758
+  evaluate:
+    cmd: python src/eval.py
+    deps:
+    - path: data/split
+      hash: md5
+      md5: 41c0e1c974630e046b07d26b40a21fbc.dir
+      size: 44999
+      nfiles: 4
+    - path: models/model.pkl
+      hash: md5
+      md5: 911b4b8791a90ad1d1e09b7cc40bdb9f
+      size: 758
+    - path: src/eval.py
+      hash: md5
+      md5: 660fb998d8d1452bbe50764dfc3fb75f
+      size: 1385
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 0edc4b1c579bfa1a44f847987a96df84
+      size: 230
